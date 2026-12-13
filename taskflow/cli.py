@@ -17,6 +17,7 @@ def build_parser():
     p_list.add_argument("--pending", action="store_true")
 
 
+
     p_delete = sub.add_parser("delete", help="supprimer une tâche")
     p_delete.add_argument("id", type=int)
 
@@ -29,6 +30,8 @@ def build_parser():
 
     p_done = sub.add_parser("done", help="marquer une tâche comme terminée")
     p_done.add_argument("id", type=int)
+
+
 
 
     return parser
