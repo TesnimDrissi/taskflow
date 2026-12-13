@@ -29,9 +29,13 @@ def list_tasks(tasks, only_pending=False):
 
 
 def complete_task(tasks, task_id):
-    """TODO (issue #1) : marque la tâche comme terminée et la retourne.
+    """Marque la tâche comme terminée et la retourne.
     Lève KeyError si l'identifiant n'existe pas."""
-    raise NotImplementedError
+    for t in tasks:
+        if t["id"] == task_id:
+            t["done"] = True
+            return t
+    raise KeyError(task_id)
 
 
 def delete_task(tasks, task_id):
@@ -44,12 +48,14 @@ def delete_task(tasks, task_id):
 
 
 def search_tasks(tasks, keyword):
-    """TODO (issue #3) : retourne les tâches dont le titre contient
-    le mot-clé (sans tenir compte des majuscules)."""
-    raise NotImplementedError
+    """Retourne les tâches dont le titre contient le mot-clé
+    (sans tenir compte des majuscules)."""
+    keyword = keyword.lower()
+    return [t for t in tasks if keyword in t["title"].lower()]
 
 
 def stats(tasks):
-    """TODO (issue #4) : retourne un dictionnaire
-    {"total": ..., "done": ..., "pending": ...}."""
-    raise NotImplementedError
+    """Retourne un dictionnaire {"total": ..., "done": ..., "pending": ...}."""
+    total = len(tasks)
+    done = sum(1 for t in tasks if t["done"])
+    return {"total": total, "done": done, "pending": total - done}
