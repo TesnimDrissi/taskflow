@@ -39,9 +39,12 @@ def complete_task(tasks, task_id):
 
 
 def delete_task(tasks, task_id):
-    """TODO (issue #2) : supprime la tâche de la liste et la retourne.
+    """Supprime la tâche de la liste et la retourne.
     Lève KeyError si l'identifiant n'existe pas."""
-    raise NotImplementedError
+    for i, t in enumerate(tasks):
+        if t["id"] == task_id:
+            return tasks.pop(i)
+    raise KeyError(task_id)
 
 
 def search_tasks(tasks, keyword):
