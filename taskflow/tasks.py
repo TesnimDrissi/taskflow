@@ -29,9 +29,13 @@ def list_tasks(tasks, only_pending=False):
 
 
 def complete_task(tasks, task_id):
-    """TODO (issue #1) : marque la tâche comme terminée et la retourne.
+    """Marque la tâche comme terminée et la retourne.
     Lève KeyError si l'identifiant n'existe pas."""
-    raise NotImplementedError
+    for t in tasks:
+        if t["id"] == task_id:
+            t["done"] = True
+            return t
+    raise KeyError(task_id)
 
 
 def delete_task(tasks, task_id):
